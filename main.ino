@@ -22,7 +22,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 #define BATTERY_PIN A0     // Pino analêgico para leitura da bateria
 
 // Variêveis de estado
-float currentFrequency = 50.00; // Frequência inicial em MHz
+float currentFrequency = 100.50; // Frequência inicial em MHz
 const float frequencyStep = 0.01; // Passo de sintonia em MHz
 const float minFrequency = 50.00;
 const float maxFrequency = 137.99;
@@ -77,7 +77,7 @@ void handleButtons() {
       currentFrequency = maxFrequency;
     }
     lastButtonUpTime = millis();
-    // Você pode adicionar uma chamada de funçõo aqui para sintonizar o rêdio real.
+    // Você pode adicionar uma chamada de função aqui para sintonizar o rádio real.
   }
 
   // Botêo "Abaixo"
@@ -113,11 +113,11 @@ float readBatteryVoltage() {
 }
 
 void drawFrequency(float freq) {
-  display.setTextSize(2);
+  display.setTextSize(3);
   display.setTextColor(SSD1306_WHITE);
   display.setCursor(0, 0);
-  display.print(freq, 2);
-  display.print(" MHz");
+  display.print(freq, 2); display.setTextSize(1);
+  display.print("MHz");
 }
 
 void drawSnrBar(float snr) {
@@ -127,8 +127,8 @@ void drawSnrBar(float snr) {
   if (barWidth > 127) barWidth = 127;
 
   // Desenha a barra de SNR
-  display.drawRect(0, 20, 128, 10, SSD1306_WHITE); // Contorno
-  display.fillRect(0, 20, barWidth, 10, SSD1306_WHITE); // Preenchimento
+  display.drawRect(0, 30, 128, 10, SSD1306_WHITE); // Contorno
+  display.fillRect(0, 30, barWidth, 10, SSD1306_WHITE); // Preenchimento
 }
 
 
@@ -139,12 +139,18 @@ void drawBatteryBar(float voltage) {
   if (barWidth > 45) barWidth = 45;
 
   // Posiçõo da barra de bateria
-  int x = 80;
+  int x = 75;
   int y = 50;
   int width = 45;
   int height = 10;
 
   // Desenha a bateria
+
+
+  display.setCursor(0, 50);
+  display.setTextSize(1);
+  display.print(" Bateria");
+  
   display.drawRect(x, y, width, height, SSD1306_WHITE); // Contorno da bateria
   display.fillRect(x + width, y + 2, 2, height - 4, SSD1306_WHITE); // "Pêlo" da bateria
   display.fillRect(x, y, barWidth, height, SSD1306_WHITE); // Preenchimento
